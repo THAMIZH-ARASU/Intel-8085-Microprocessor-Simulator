@@ -2113,3 +2113,212 @@
 2025-07-29 21:56:36,619 - INFO - Executing AI feature: document
 2025-07-29 21:56:39,414 - INFO - Executing AI feature: quiz
 2025-07-29 21:56:42,910 - INFO - Executing AI feature: complete
+2025-07-30 08:19:10,049 - INFO - Memory initialized with 64KB space
+2025-07-30 08:19:10,051 - INFO - CPU initialized
+2025-07-30 08:19:10,051 - INFO - CPU instruction set initialized
+2025-07-30 08:19:10,051 - INFO - Initializing 8085 Assembler
+2025-07-30 08:19:10,052 - INFO - Initializing AI Features
+2025-07-30 08:19:10,052 - INFO - API key found for AI features
+2025-07-30 08:19:10,172 - INFO - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:5000
+ * Running on http://192.168.1.2:5000
+2025-07-30 08:19:10,173 - INFO - [33mPress CTRL+C to quit[0m
+2025-07-30 08:19:10,212 - INFO -  * Restarting with watchdog (windowsapi)
+2025-07-30 08:19:11,639 - INFO - Memory initialized with 64KB space
+2025-07-30 08:19:11,640 - INFO - CPU initialized
+2025-07-30 08:19:11,642 - INFO - CPU instruction set initialized
+2025-07-30 08:19:11,642 - INFO - Initializing 8085 Assembler
+2025-07-30 08:19:11,643 - INFO - Initializing AI Features
+2025-07-30 08:19:11,644 - INFO - API key found for AI features
+2025-07-30 08:19:11,687 - WARNING -  * Debugger is active!
+2025-07-30 08:19:11,705 - INFO -  * Debugger PIN: 883-280-563
+2025-07-30 08:19:32,880 - INFO - 127.0.0.1 - - [30/Jul/2025 08:19:32] "[35m[1mGET / HTTP/1.1[0m" 500 -
+2025-07-30 08:19:33,142 - INFO - 127.0.0.1 - - [30/Jul/2025 08:19:33] "GET /?__debugger__=yes&cmd=resource&f=style.css HTTP/1.1" 200 -
+2025-07-30 08:19:33,144 - INFO - 127.0.0.1 - - [30/Jul/2025 08:19:33] "GET /?__debugger__=yes&cmd=resource&f=debugger.js HTTP/1.1" 200 -
+2025-07-30 08:19:33,235 - INFO - 127.0.0.1 - - [30/Jul/2025 08:19:33] "GET /?__debugger__=yes&cmd=resource&f=console.png&s=d8RV3YL3liagJsGaeWjx HTTP/1.1" 200 -
+2025-07-30 08:19:33,636 - INFO - 127.0.0.1 - - [30/Jul/2025 08:19:33] "GET /?__debugger__=yes&cmd=resource&f=console.png HTTP/1.1" 200 -
+2025-07-30 08:20:50,068 - INFO - Memory initialized with 64KB space
+2025-07-30 08:20:50,068 - INFO - CPU initialized
+2025-07-30 08:20:50,069 - INFO - CPU instruction set initialized
+2025-07-30 08:20:50,069 - INFO - Initializing 8085 Assembler
+2025-07-30 08:20:50,069 - INFO - Initializing AI Features
+2025-07-30 08:20:50,070 - INFO - API key found for AI features
+2025-07-30 08:20:50,142 - INFO - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:5000
+ * Running on http://192.168.1.2:5000
+2025-07-30 08:20:50,143 - INFO - [33mPress CTRL+C to quit[0m
+2025-07-30 08:20:50,158 - INFO -  * Restarting with watchdog (windowsapi)
+2025-07-30 08:20:51,661 - INFO - Memory initialized with 64KB space
+2025-07-30 08:20:51,662 - INFO - CPU initialized
+2025-07-30 08:20:51,662 - INFO - CPU instruction set initialized
+2025-07-30 08:20:51,663 - INFO - Initializing 8085 Assembler
+2025-07-30 08:20:51,663 - INFO - Initializing AI Features
+2025-07-30 08:20:51,664 - INFO - API key found for AI features
+2025-07-30 08:20:51,709 - WARNING -  * Debugger is active!
+2025-07-30 08:20:51,721 - INFO -  * Debugger PIN: 883-280-563
+2025-07-30 08:20:55,684 - INFO - 127.0.0.1 - - [30/Jul/2025 08:20:55] "GET / HTTP/1.1" 200 -
+2025-07-30 08:20:55,814 - INFO - 127.0.0.1 - - [30/Jul/2025 08:20:55] "[35m[1mGET /api/state HTTP/1.1[0m" 500 -
+2025-07-30 08:20:55,822 - INFO - 127.0.0.1 - - [30/Jul/2025 08:20:55] "[35m[1mGET /api/memory/view?start=8000&bytes=256 HTTP/1.1[0m" 500 -
+2025-07-30 08:20:55,999 - INFO - 127.0.0.1 - - [30/Jul/2025 08:20:55] "[33mGET /favicon.ico HTTP/1.1[0m" 404 -
+2025-07-30 08:20:56,785 - INFO - 127.0.0.1 - - [30/Jul/2025 08:20:56] "[35m[1mGET /api/state HTTP/1.1[0m" 500 -
+2025-07-30 08:20:57,768 - INFO - 127.0.0.1 - - [30/Jul/2025 08:20:57] "[35m[1mGET /api/state HTTP/1.1[0m" 500 -
+2025-07-30 08:20:58,769 - INFO - 127.0.0.1 - - [30/Jul/2025 08:20:58] "[35m[1mGET /api/state HTTP/1.1[0m" 500 -
+2025-07-30 08:20:59,776 - INFO - 127.0.0.1 - - [30/Jul/2025 08:20:59] "[35m[1mGET /api/state HTTP/1.1[0m" 500 -
+2025-07-30 08:21:00,763 - INFO - 127.0.0.1 - - [30/Jul/2025 08:21:00] "[35m[1mGET /api/state HTTP/1.1[0m" 500 -
+2025-07-30 08:21:01,766 - INFO - 127.0.0.1 - - [30/Jul/2025 08:21:01] "[35m[1mGET /api/state HTTP/1.1[0m" 500 -
+2025-07-30 08:21:02,777 - INFO - 127.0.0.1 - - [30/Jul/2025 08:21:02] "[35m[1mGET /api/state HTTP/1.1[0m" 500 -
+2025-07-30 08:21:03,773 - INFO - 127.0.0.1 - - [30/Jul/2025 08:21:03] "[35m[1mGET /api/state HTTP/1.1[0m" 500 -
+2025-07-30 08:21:04,778 - INFO - 127.0.0.1 - - [30/Jul/2025 08:21:04] "[35m[1mGET /api/state HTTP/1.1[0m" 500 -
+2025-07-30 08:21:05,001 - INFO - 127.0.0.1 - - [30/Jul/2025 08:21:05] "[35m[1mGET /api/memory/view?start=8000&bytes=256 HTTP/1.1[0m" 500 -
+2025-07-30 08:21:05,768 - INFO - 127.0.0.1 - - [30/Jul/2025 08:21:05] "[35m[1mGET /api/state HTTP/1.1[0m" 500 -
+2025-07-30 08:21:06,415 - INFO - 127.0.0.1 - - [30/Jul/2025 08:21:06] "[35m[1mGET /api/memory/view?start=8000&bytes=256 HTTP/1.1[0m" 500 -
+2025-07-30 08:21:06,777 - INFO - 127.0.0.1 - - [30/Jul/2025 08:21:06] "[35m[1mGET /api/state HTTP/1.1[0m" 500 -
+2025-07-30 08:21:06,887 - INFO - 127.0.0.1 - - [30/Jul/2025 08:21:06] "[35m[1mGET /api/memory/view?start=8000&bytes=256 HTTP/1.1[0m" 500 -
+2025-07-30 08:21:07,155 - INFO - 127.0.0.1 - - [30/Jul/2025 08:21:07] "[35m[1mGET /api/memory/view?start=8000&bytes=256 HTTP/1.1[0m" 500 -
+2025-07-30 08:21:07,774 - INFO - 127.0.0.1 - - [30/Jul/2025 08:21:07] "[35m[1mGET /api/state HTTP/1.1[0m" 500 -
+2025-07-30 08:21:08,768 - INFO - 127.0.0.1 - - [30/Jul/2025 08:21:08] "[35m[1mGET /api/state HTTP/1.1[0m" 500 -
+2025-07-30 08:21:09,780 - INFO - 127.0.0.1 - - [30/Jul/2025 08:21:09] "[35m[1mGET /api/state HTTP/1.1[0m" 500 -
+2025-07-30 08:21:10,770 - INFO - 127.0.0.1 - - [30/Jul/2025 08:21:10] "[35m[1mGET /api/state HTTP/1.1[0m" 500 -
+2025-07-30 08:21:11,763 - INFO - 127.0.0.1 - - [30/Jul/2025 08:21:11] "[35m[1mGET /api/state HTTP/1.1[0m" 500 -
+2025-07-30 08:21:12,770 - INFO - 127.0.0.1 - - [30/Jul/2025 08:21:12] "[35m[1mGET /api/state HTTP/1.1[0m" 500 -
+2025-07-30 08:21:13,764 - INFO - 127.0.0.1 - - [30/Jul/2025 08:21:13] "[35m[1mGET /api/state HTTP/1.1[0m" 500 -
+2025-07-30 08:21:14,779 - INFO - 127.0.0.1 - - [30/Jul/2025 08:21:14] "[35m[1mGET /api/state HTTP/1.1[0m" 500 -
+2025-07-30 08:21:15,775 - INFO - 127.0.0.1 - - [30/Jul/2025 08:21:15] "[35m[1mGET /api/state HTTP/1.1[0m" 500 -
+2025-07-30 08:21:16,767 - INFO - 127.0.0.1 - - [30/Jul/2025 08:21:16] "[35m[1mGET /api/state HTTP/1.1[0m" 500 -
+2025-07-30 08:21:17,779 - INFO - 127.0.0.1 - - [30/Jul/2025 08:21:17] "[35m[1mGET /api/state HTTP/1.1[0m" 500 -
+2025-07-30 08:21:18,775 - INFO - 127.0.0.1 - - [30/Jul/2025 08:21:18] "[35m[1mGET /api/state HTTP/1.1[0m" 500 -
+2025-07-30 08:21:19,774 - INFO - 127.0.0.1 - - [30/Jul/2025 08:21:19] "[35m[1mGET /api/state HTTP/1.1[0m" 500 -
+2025-07-30 08:21:20,776 - INFO - 127.0.0.1 - - [30/Jul/2025 08:21:20] "[35m[1mGET /api/state HTTP/1.1[0m" 500 -
+2025-07-30 08:21:21,764 - INFO - 127.0.0.1 - - [30/Jul/2025 08:21:21] "[35m[1mGET /api/state HTTP/1.1[0m" 500 -
+2025-07-30 08:21:22,769 - INFO - 127.0.0.1 - - [30/Jul/2025 08:21:22] "[35m[1mGET /api/state HTTP/1.1[0m" 500 -
+2025-07-30 08:21:23,781 - INFO - 127.0.0.1 - - [30/Jul/2025 08:21:23] "[35m[1mGET /api/state HTTP/1.1[0m" 500 -
+2025-07-30 08:21:24,767 - INFO - 127.0.0.1 - - [30/Jul/2025 08:21:24] "[35m[1mGET /api/state HTTP/1.1[0m" 500 -
+2025-07-30 08:21:25,780 - INFO - 127.0.0.1 - - [30/Jul/2025 08:21:25] "[35m[1mGET /api/state HTTP/1.1[0m" 500 -
+2025-07-30 08:21:26,391 - INFO - Starting code assembly
+2025-07-30 08:21:26,392 - INFO - Starting assembly process
+2025-07-30 08:21:26,392 - INFO - Assembly complete - Generated 14 bytes of machine code
+2025-07-30 08:21:26,393 - INFO - Assembly successful - 14 bytes loaded
+2025-07-30 08:21:26,393 - INFO - 127.0.0.1 - - [30/Jul/2025 08:21:26] "POST /api/assemble HTTP/1.1" 200 -
+2025-07-30 08:21:26,424 - INFO - 127.0.0.1 - - [30/Jul/2025 08:21:26] "[35m[1mGET /api/memory/view?start=8000&bytes=256 HTTP/1.1[0m" 500 -
+2025-07-30 08:21:26,766 - INFO - 127.0.0.1 - - [30/Jul/2025 08:21:26] "[35m[1mGET /api/state HTTP/1.1[0m" 500 -
+2025-07-30 08:21:27,780 - INFO - 127.0.0.1 - - [30/Jul/2025 08:21:27] "[35m[1mGET /api/state HTTP/1.1[0m" 500 -
+2025-07-30 08:21:28,765 - INFO - 127.0.0.1 - - [30/Jul/2025 08:21:28] "[35m[1mGET /api/state HTTP/1.1[0m" 500 -
+2025-07-30 08:21:29,771 - INFO - 127.0.0.1 - - [30/Jul/2025 08:21:29] "[35m[1mGET /api/state HTTP/1.1[0m" 500 -
+2025-07-30 08:21:30,775 - INFO - 127.0.0.1 - - [30/Jul/2025 08:21:30] "[35m[1mGET /api/state HTTP/1.1[0m" 500 -
+2025-07-30 08:21:31,581 - INFO - 127.0.0.1 - - [30/Jul/2025 08:21:31] "[31m[1mPOST /api/step HTTP/1.1[0m" 400 -
+2025-07-30 08:21:31,769 - INFO - 127.0.0.1 - - [30/Jul/2025 08:21:31] "[35m[1mGET /api/state HTTP/1.1[0m" 500 -
+2025-07-30 08:21:32,280 - INFO - 127.0.0.1 - - [30/Jul/2025 08:21:32] "[31m[1mPOST /api/step HTTP/1.1[0m" 400 -
+2025-07-30 08:21:32,642 - INFO - 127.0.0.1 - - [30/Jul/2025 08:21:32] "[31m[1mPOST /api/step HTTP/1.1[0m" 400 -
+2025-07-30 08:21:32,775 - INFO - 127.0.0.1 - - [30/Jul/2025 08:21:32] "[35m[1mGET /api/state HTTP/1.1[0m" 500 -
+2025-07-30 08:21:32,912 - INFO - 127.0.0.1 - - [30/Jul/2025 08:21:32] "[31m[1mPOST /api/step HTTP/1.1[0m" 400 -
+2025-07-30 08:21:33,342 - INFO - 127.0.0.1 - - [30/Jul/2025 08:21:33] "[31m[1mPOST /api/step HTTP/1.1[0m" 400 -
+2025-07-30 08:21:33,556 - INFO - 127.0.0.1 - - [30/Jul/2025 08:21:33] "[31m[1mPOST /api/step HTTP/1.1[0m" 400 -
+2025-07-30 08:21:33,773 - INFO - 127.0.0.1 - - [30/Jul/2025 08:21:33] "[31m[1mPOST /api/step HTTP/1.1[0m" 400 -
+2025-07-30 08:21:33,785 - INFO - 127.0.0.1 - - [30/Jul/2025 08:21:33] "[35m[1mGET /api/state HTTP/1.1[0m" 500 -
+2025-07-30 08:21:33,983 - INFO - CPU is halted
+2025-07-30 08:21:33,984 - INFO - 127.0.0.1 - - [30/Jul/2025 08:21:33] "[31m[1mPOST /api/step HTTP/1.1[0m" 400 -
+2025-07-30 08:21:34,205 - INFO - CPU is halted
+2025-07-30 08:21:34,207 - INFO - 127.0.0.1 - - [30/Jul/2025 08:21:34] "[31m[1mPOST /api/step HTTP/1.1[0m" 400 -
+2025-07-30 08:21:34,386 - INFO - CPU is halted
+2025-07-30 08:21:34,387 - INFO - 127.0.0.1 - - [30/Jul/2025 08:21:34] "[31m[1mPOST /api/step HTTP/1.1[0m" 400 -
+2025-07-30 08:21:34,602 - INFO - CPU is halted
+2025-07-30 08:21:34,603 - INFO - 127.0.0.1 - - [30/Jul/2025 08:21:34] "[31m[1mPOST /api/step HTTP/1.1[0m" 400 -
+2025-07-30 08:21:34,770 - INFO - 127.0.0.1 - - [30/Jul/2025 08:21:34] "[35m[1mGET /api/state HTTP/1.1[0m" 500 -
+2025-07-30 08:21:35,767 - INFO - 127.0.0.1 - - [30/Jul/2025 08:21:35] "[35m[1mGET /api/state HTTP/1.1[0m" 500 -
+2025-07-30 08:21:36,783 - INFO - 127.0.0.1 - - [30/Jul/2025 08:21:36] "[35m[1mGET /api/state HTTP/1.1[0m" 500 -
+2025-07-30 08:21:37,762 - INFO - 127.0.0.1 - - [30/Jul/2025 08:21:37] "[35m[1mGET /api/state HTTP/1.1[0m" 500 -
+2025-07-30 08:21:38,561 - INFO - 127.0.0.1 - - [30/Jul/2025 08:21:38] "[35m[1mPOST /api/reset HTTP/1.1[0m" 500 -
+2025-07-30 08:21:38,776 - INFO - 127.0.0.1 - - [30/Jul/2025 08:21:38] "[35m[1mGET /api/state HTTP/1.1[0m" 500 -
+2025-07-30 08:21:39,296 - INFO - 127.0.0.1 - - [30/Jul/2025 08:21:39] "[35m[1mPOST /api/reset HTTP/1.1[0m" 500 -
+2025-07-30 08:21:39,735 - INFO - 127.0.0.1 - - [30/Jul/2025 08:21:39] "[35m[1mPOST /api/reset HTTP/1.1[0m" 500 -
+2025-07-30 08:21:39,769 - INFO - 127.0.0.1 - - [30/Jul/2025 08:21:39] "[35m[1mGET /api/state HTTP/1.1[0m" 500 -
+2025-07-30 08:21:40,772 - INFO - 127.0.0.1 - - [30/Jul/2025 08:21:40] "[35m[1mGET /api/state HTTP/1.1[0m" 500 -
+2025-07-30 08:21:41,778 - INFO - 127.0.0.1 - - [30/Jul/2025 08:21:41] "[35m[1mGET /api/state HTTP/1.1[0m" 500 -
+2025-07-30 08:21:42,784 - INFO - 127.0.0.1 - - [30/Jul/2025 08:21:42] "[35m[1mGET /api/state HTTP/1.1[0m" 500 -
+2025-07-30 08:21:43,770 - INFO - 127.0.0.1 - - [30/Jul/2025 08:21:43] "[35m[1mGET /api/state HTTP/1.1[0m" 500 -
+2025-07-30 08:21:44,770 - INFO - 127.0.0.1 - - [30/Jul/2025 08:21:44] "[35m[1mGET /api/state HTTP/1.1[0m" 500 -
+2025-07-30 08:21:45,767 - INFO - 127.0.0.1 - - [30/Jul/2025 08:21:45] "[35m[1mGET /api/state HTTP/1.1[0m" 500 -
+2025-07-30 08:21:46,764 - INFO - 127.0.0.1 - - [30/Jul/2025 08:21:46] "[35m[1mGET /api/state HTTP/1.1[0m" 500 -
+2025-07-30 08:21:47,360 - INFO - 127.0.0.1 - - [30/Jul/2025 08:21:47] "POST /api/theme HTTP/1.1" 200 -
+2025-07-30 08:21:47,398 - INFO - 127.0.0.1 - - [30/Jul/2025 08:21:47] "GET / HTTP/1.1" 200 -
+2025-07-30 08:21:47,515 - INFO - 127.0.0.1 - - [30/Jul/2025 08:21:47] "[35m[1mGET /api/state HTTP/1.1[0m" 500 -
+2025-07-30 08:21:47,541 - INFO - 127.0.0.1 - - [30/Jul/2025 08:21:47] "[35m[1mGET /api/memory/view?start=8000&bytes=256 HTTP/1.1[0m" 500 -
+2025-07-30 08:21:48,484 - INFO - 127.0.0.1 - - [30/Jul/2025 08:21:48] "[35m[1mGET /api/state HTTP/1.1[0m" 500 -
+2025-07-30 08:21:49,470 - INFO - 127.0.0.1 - - [30/Jul/2025 08:21:49] "[35m[1mGET /api/state HTTP/1.1[0m" 500 -
+2025-07-30 08:21:50,480 - INFO - 127.0.0.1 - - [30/Jul/2025 08:21:50] "[35m[1mGET /api/state HTTP/1.1[0m" 500 -
+2025-07-30 08:21:51,080 - INFO - 127.0.0.1 - - [30/Jul/2025 08:21:51] "POST /api/theme HTTP/1.1" 200 -
+2025-07-30 08:21:51,104 - INFO - 127.0.0.1 - - [30/Jul/2025 08:21:51] "GET / HTTP/1.1" 200 -
+2025-07-30 08:21:51,187 - INFO - 127.0.0.1 - - [30/Jul/2025 08:21:51] "[35m[1mGET /api/state HTTP/1.1[0m" 500 -
+2025-07-30 08:21:51,199 - INFO - 127.0.0.1 - - [30/Jul/2025 08:21:51] "[35m[1mGET /api/memory/view?start=8000&bytes=256 HTTP/1.1[0m" 500 -
+2025-07-30 08:21:52,172 - INFO - 127.0.0.1 - - [30/Jul/2025 08:21:52] "[35m[1mGET /api/state HTTP/1.1[0m" 500 -
+2025-07-30 08:21:53,168 - INFO - 127.0.0.1 - - [30/Jul/2025 08:21:53] "[35m[1mGET /api/state HTTP/1.1[0m" 500 -
+2025-07-30 08:21:54,164 - INFO - 127.0.0.1 - - [30/Jul/2025 08:21:54] "[35m[1mGET /api/state HTTP/1.1[0m" 500 -
+2025-07-30 08:21:55,172 - INFO - 127.0.0.1 - - [30/Jul/2025 08:21:55] "[35m[1mGET /api/state HTTP/1.1[0m" 500 -
+2025-07-30 08:21:56,177 - INFO - 127.0.0.1 - - [30/Jul/2025 08:21:56] "[35m[1mGET /api/state HTTP/1.1[0m" 500 -
+2025-07-30 08:21:57,180 - INFO - 127.0.0.1 - - [30/Jul/2025 08:21:57] "[35m[1mGET /api/state HTTP/1.1[0m" 500 -
+2025-07-30 08:21:58,177 - INFO - 127.0.0.1 - - [30/Jul/2025 08:21:58] "[35m[1mGET /api/state HTTP/1.1[0m" 500 -
+2025-07-30 08:21:59,165 - INFO - 127.0.0.1 - - [30/Jul/2025 08:21:59] "[35m[1mGET /api/state HTTP/1.1[0m" 500 -
+2025-07-30 08:22:00,167 - INFO - 127.0.0.1 - - [30/Jul/2025 08:22:00] "[35m[1mGET /api/state HTTP/1.1[0m" 500 -
+2025-07-30 08:22:01,174 - INFO - 127.0.0.1 - - [30/Jul/2025 08:22:01] "[35m[1mGET /api/state HTTP/1.1[0m" 500 -
+2025-07-30 08:22:02,165 - INFO - 127.0.0.1 - - [30/Jul/2025 08:22:02] "[35m[1mGET /api/state HTTP/1.1[0m" 500 -
+2025-07-30 08:22:03,179 - INFO - 127.0.0.1 - - [30/Jul/2025 08:22:03] "[35m[1mGET /api/state HTTP/1.1[0m" 500 -
+2025-07-30 08:22:04,170 - INFO - 127.0.0.1 - - [30/Jul/2025 08:22:04] "[35m[1mGET /api/state HTTP/1.1[0m" 500 -
+2025-07-30 08:22:05,167 - INFO - 127.0.0.1 - - [30/Jul/2025 08:22:05] "[35m[1mGET /api/state HTTP/1.1[0m" 500 -
+2025-07-30 08:22:06,171 - INFO - 127.0.0.1 - - [30/Jul/2025 08:22:06] "[35m[1mGET /api/state HTTP/1.1[0m" 500 -
+2025-07-30 08:22:07,171 - INFO - 127.0.0.1 - - [30/Jul/2025 08:22:07] "[35m[1mGET /api/state HTTP/1.1[0m" 500 -
+2025-07-30 08:22:08,175 - INFO - 127.0.0.1 - - [30/Jul/2025 08:22:08] "[35m[1mGET /api/state HTTP/1.1[0m" 500 -
+2025-07-30 08:22:09,166 - INFO - 127.0.0.1 - - [30/Jul/2025 08:22:09] "[35m[1mGET /api/state HTTP/1.1[0m" 500 -
+2025-07-30 08:22:10,178 - INFO - 127.0.0.1 - - [30/Jul/2025 08:22:10] "[35m[1mGET /api/state HTTP/1.1[0m" 500 -
+2025-07-30 08:22:11,174 - INFO - 127.0.0.1 - - [30/Jul/2025 08:22:11] "[35m[1mGET /api/state HTTP/1.1[0m" 500 -
+2025-07-30 08:22:12,173 - INFO - 127.0.0.1 - - [30/Jul/2025 08:22:12] "[35m[1mGET /api/state HTTP/1.1[0m" 500 -
+2025-07-30 08:22:13,165 - INFO - 127.0.0.1 - - [30/Jul/2025 08:22:13] "[35m[1mGET /api/state HTTP/1.1[0m" 500 -
+2025-07-30 08:22:14,175 - INFO - 127.0.0.1 - - [30/Jul/2025 08:22:14] "[35m[1mGET /api/state HTTP/1.1[0m" 500 -
+2025-07-30 08:22:15,168 - INFO - 127.0.0.1 - - [30/Jul/2025 08:22:15] "[35m[1mGET /api/state HTTP/1.1[0m" 500 -
+2025-07-30 08:22:16,176 - INFO - 127.0.0.1 - - [30/Jul/2025 08:22:16] "[35m[1mGET /api/state HTTP/1.1[0m" 500 -
+2025-07-30 08:22:17,176 - INFO - 127.0.0.1 - - [30/Jul/2025 08:22:17] "[35m[1mGET /api/state HTTP/1.1[0m" 500 -
+2025-07-30 08:22:18,165 - INFO - 127.0.0.1 - - [30/Jul/2025 08:22:18] "[35m[1mGET /api/state HTTP/1.1[0m" 500 -
+2025-07-30 08:22:19,167 - INFO - 127.0.0.1 - - [30/Jul/2025 08:22:19] "[35m[1mGET /api/state HTTP/1.1[0m" 500 -
+2025-07-30 08:22:20,165 - INFO - 127.0.0.1 - - [30/Jul/2025 08:22:20] "[35m[1mGET /api/state HTTP/1.1[0m" 500 -
+2025-07-30 08:22:21,165 - INFO - 127.0.0.1 - - [30/Jul/2025 08:22:21] "[35m[1mGET /api/state HTTP/1.1[0m" 500 -
+2025-07-30 08:22:22,168 - INFO - 127.0.0.1 - - [30/Jul/2025 08:22:22] "[35m[1mGET /api/state HTTP/1.1[0m" 500 -
+2025-07-30 08:28:41,989 - INFO - Memory initialized with 64KB space
+2025-07-30 08:28:41,990 - INFO - CPU initialized
+2025-07-30 08:28:41,991 - INFO - CPU instruction set initialized
+2025-07-30 08:28:41,991 - INFO - Initializing 8085 Assembler
+2025-07-30 08:28:41,992 - INFO - Initializing AI Features
+2025-07-30 08:28:41,992 - INFO - API key found for AI features
+2025-07-30 08:28:42,124 - INFO - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:5000
+ * Running on http://192.168.1.2:5000
+2025-07-30 08:28:42,125 - INFO - [33mPress CTRL+C to quit[0m
+2025-07-30 08:28:42,146 - INFO -  * Restarting with watchdog (windowsapi)
+2025-07-30 08:28:43,624 - INFO - Memory initialized with 64KB space
+2025-07-30 08:28:43,624 - INFO - CPU initialized
+2025-07-30 08:28:43,625 - INFO - CPU instruction set initialized
+2025-07-30 08:28:43,625 - INFO - Initializing 8085 Assembler
+2025-07-30 08:28:43,626 - INFO - Initializing AI Features
+2025-07-30 08:28:43,626 - INFO - API key found for AI features
+2025-07-30 08:28:43,674 - WARNING -  * Debugger is active!
+2025-07-30 08:28:43,688 - INFO -  * Debugger PIN: 883-280-563
+2025-07-30 08:28:43,740 - INFO - 127.0.0.1 - - [30/Jul/2025 08:28:43] "[35m[1mGET /api/state HTTP/1.1[0m" 500 -
+2025-07-30 08:28:43,756 - INFO - 127.0.0.1 - - [30/Jul/2025 08:28:43] "[35m[1mGET /api/state HTTP/1.1[0m" 500 -
+2025-07-30 08:28:43,785 - INFO - 127.0.0.1 - - [30/Jul/2025 08:28:43] "[35m[1mGET /api/state HTTP/1.1[0m" 500 -
+2025-07-30 08:28:43,801 - INFO - 127.0.0.1 - - [30/Jul/2025 08:28:43] "[35m[1mGET /api/state HTTP/1.1[0m" 500 -
+2025-07-30 08:28:43,815 - INFO - 127.0.0.1 - - [30/Jul/2025 08:28:43] "[35m[1mGET /api/state HTTP/1.1[0m" 500 -
+2025-07-30 08:28:43,830 - INFO - 127.0.0.1 - - [30/Jul/2025 08:28:43] "[35m[1mGET /api/state HTTP/1.1[0m" 500 -
+2025-07-30 08:28:43,844 - INFO - 127.0.0.1 - - [30/Jul/2025 08:28:43] "[35m[1mGET /api/state HTTP/1.1[0m" 500 -
+2025-07-30 08:28:43,861 - INFO - 127.0.0.1 - - [30/Jul/2025 08:28:43] "[35m[1mGET /api/state HTTP/1.1[0m" 500 -
+2025-07-30 08:28:43,878 - INFO - 127.0.0.1 - - [30/Jul/2025 08:28:43] "[35m[1mGET /api/state HTTP/1.1[0m" 500 -
+2025-07-30 08:28:43,893 - INFO - 127.0.0.1 - - [30/Jul/2025 08:28:43] "[35m[1mGET /api/state HTTP/1.1[0m" 500 -
+2025-07-30 08:28:43,907 - INFO - 127.0.0.1 - - [30/Jul/2025 08:28:43] "[35m[1mGET /api/state HTTP/1.1[0m" 500 -
+2025-07-30 08:28:43,924 - INFO - 127.0.0.1 - - [30/Jul/2025 08:28:43] "[35m[1mGET /api/state HTTP/1.1[0m" 500 -
+2025-07-30 08:28:44,173 - INFO - 127.0.0.1 - - [30/Jul/2025 08:28:44] "[35m[1mGET /api/state HTTP/1.1[0m" 500 -
+2025-07-30 08:28:45,174 - INFO - 127.0.0.1 - - [30/Jul/2025 08:28:45] "[35m[1mGET /api/state HTTP/1.1[0m" 500 -
+2025-07-30 08:28:46,169 - INFO - 127.0.0.1 - - [30/Jul/2025 08:28:46] "[35m[1mGET /api/state HTTP/1.1[0m" 500 -
+2025-07-30 08:28:47,172 - INFO - 127.0.0.1 - - [30/Jul/2025 08:28:47] "[35m[1mGET /api/state HTTP/1.1[0m" 500 -
+2025-07-30 08:28:48,171 - INFO - 127.0.0.1 - - [30/Jul/2025 08:28:48] "[35m[1mGET /api/state HTTP/1.1[0m" 500 -
+2025-07-30 08:28:49,176 - INFO - 127.0.0.1 - - [30/Jul/2025 08:28:49] "[35m[1mGET /api/state HTTP/1.1[0m" 500 -
+2025-07-30 08:28:50,166 - INFO - 127.0.0.1 - - [30/Jul/2025 08:28:50] "[35m[1mGET /api/state HTTP/1.1[0m" 500 -

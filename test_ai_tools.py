@@ -4,7 +4,7 @@ Test script for AI Tools Panel functionality
 """
 
 import tkinter as tk
-from Src.Interface.SimulatorGUI import SimulatorGUI
+from Src.Interface.local.SimulatorGUI import SimulatorGUI
 from Src.Utils.AIFeatures import AIFeatures
 
 def test_ai_tools_panel():

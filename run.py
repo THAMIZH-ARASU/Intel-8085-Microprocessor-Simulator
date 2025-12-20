@@ -1,5 +1,5 @@
 from Src.Utils.Logger import setup_logger
-from Src.Interface.SimulatorGUI import SimulatorGUI
+from Src.Interface.local.SimulatorGUI import SimulatorGUI
 
 def main():
     """Main entry point for the 8085 simulator"""
