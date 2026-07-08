@@ -4,13 +4,12 @@ import threading
 import time
 import os
 from dotenv import load_dotenv
-from typing import Tuple, List, Dict, Any
+from typing import Tuple, List
 
-from Src.Core.Memory import Memory
-from Src.Core.CPU import CPU
-from Src.Core.Assembler import Assembler
-from Src.Utils.Logger import logger
-from Src.Utils.AIFeatures import AIFeatures
+from src.core.memory import Memory
+from src.core.cpu import CPU
+from src.core.assembler import Assembler
+from src.utils.logger import logger
 
 # Load environment variables
 load_dotenv()
@@ -23,9 +22,6 @@ class SimulatorGUI:
         self.root = tk.Tk()
         self.root.title("Intel 8085 Microprocessor Simulator")
         self.root.geometry("1400x900")  # Increased window size
-
-        # Initialize AI Features
-        self.ai_features = AIFeatures()
 
         # Color themes
         self.themes = {
@@ -107,286 +103,6 @@ class SimulatorGUI:
         self.update_display()
         logger.info("GUI initialization complete")
 
-    def create_ai_menu(self):
-        """Create AI features menu - DEPRECATED, now using AI Tools Panel"""
-        # This method is kept for compatibility but not used
-        pass
-
-    def show_ai_tools_panel(self):
-        """Show the comprehensive AI tools panel"""
-        # Create AI tools window
-        ai_window = tk.Toplevel(self.root)
-        ai_window.title("🤖 AI Tools Panel")
-        ai_window.geometry("800x600")
-        ai_window.resizable(True, True)
-        
-        # Apply theme colors
-        theme = self.themes[self.current_theme]
-        ai_window.configure(bg=theme['bg_main'])
-        
-        # Create main frame
-        main_frame = tk.Frame(ai_window, bg=theme['bg_main'])
-        main_frame.pack(fill=tk.BOTH, expand=True, padx=20, pady=20)
-        
-        # Title
-        title_label = tk.Label(
-            main_frame,
-            text="🤖 AI-Powered 8085 Assembly Tools",
-            bg=theme['bg_main'],
-            fg=theme['fg_title'],
-            font=('Arial', 18, 'bold')
-        )
-        title_label.pack(pady=(0, 20))
-        
-        # Description
-        desc_label = tk.Label(
-            main_frame,
-            text="Select an AI tool to enhance your 8085 assembly programming experience:",
-            bg=theme['bg_main'],
-            fg=theme['fg_desc'],
-            font=('Arial', 12),
-            wraplength=700
-        )
-        desc_label.pack(pady=(0, 20))
-        
-        # Create scrollable frame for buttons
-        canvas = tk.Canvas(main_frame, bg=theme['bg_main'], highlightthickness=0)
-        scrollbar = tk.Scrollbar(main_frame, orient="vertical", command=canvas.yview)
-        scrollable_frame = tk.Frame(canvas, bg=theme['bg_main'])
-        
-        scrollable_frame.bind(
-            "<Configure>",
-            lambda e: canvas.configure(scrollregion=canvas.bbox("all"))
-        )
-        
-        canvas.create_window((0, 0), window=scrollable_frame, anchor="nw")
-        canvas.configure(yscrollcommand=scrollbar.set)
-        
-        # AI Tools Grid Layout
-        ai_tools = [
-            {
-                'name': '📚 Code Explanation',
-                'description': 'Get intelligent explanations of your assembly code',
-                'command': self.explain_code_with_ai,
-                'color': '#9b59b6'
-            },
-            {
-                'name': '⚡ Code Optimization',
-                'description': 'Receive optimization suggestions and improvements',
-                'command': self.optimize_code_with_ai,
-                'color': '#e67e22'
-            },
-            {
-                'name': '🐛 Debug Assistant',
-                'description': 'AI-powered debugging help and error analysis',
-                'command': self.debug_with_ai,
-                'color': '#e74c3c'
-            },
-            {
-                'name': '📖 Documentation Generator',
-                'description': 'Create comprehensive documentation for your code',
-                'command': self.document_with_ai,
-                'color': '#3498db'
-            },
-            {
-                'name': '📝 Quiz Generator',
-                'description': 'Generate educational quizzes from your code',
-                'command': self.generate_quiz_with_ai,
-                'color': '#f39c12'
-            },
-            {
-                'name': '🎯 Code Completion',
-                'description': 'Get suggestions for next instructions',
-                'command': self.complete_code_with_ai,
-                'color': '#1abc9c'
-            },
-            {
-                'name': '🔄 Code Translation',
-                'description': 'Translate to other architectures',
-                'command': self.translate_with_ai,
-                'color': '#8e44ad'
-            },
-            {
-                'name': '📊 Performance Analysis',
-                'description': 'Analyze code performance and bottlenecks',
-                'command': self.analyze_performance_with_ai,
-                'color': '#2ecc71'
-            },
-            {
-                'name': '🎓 Learning Path Generator',
-                'description': 'Create personalized learning paths',
-                'command': self.generate_learning_path_with_ai,
-                'color': '#34495e'
-            },
-            {
-                'name': '🔧 Code Review',
-                'description': 'AI-powered code review and best practices',
-                'command': self.review_code_with_ai,
-                'color': '#e91e63'
-            },
-            {
-                'name': '📈 Algorithm Visualization',
-                'description': 'Visual descriptions of algorithms',
-                'command': self.visualize_algorithm_with_ai,
-                'color': '#607d8b'
-            }
-        ]
-        
-        # Create grid of AI tool buttons
-        row = 0
-        col = 0
-        max_cols = 2  # 2 columns for better layout
-        
-        for tool in ai_tools:
-            # Create frame for each tool
-            tool_frame = tk.Frame(scrollable_frame, bg=theme['bg_panel'], relief=tk.RAISED, bd=2)
-            tool_frame.grid(row=row, column=col, padx=10, pady=10, sticky='ew')
-            
-            # Tool button
-            tool_btn = tk.Button(
-                tool_frame,
-                text=tool['name'],
-                command=tool['command'],
-                bg=tool['color'],
-                fg='white',
-                font=('Arial', 12, 'bold'),
-                relief=tk.RAISED,
-                bd=2,
-                width=25,
-                height=2
-            )
-            tool_btn.pack(pady=(10, 5))
-            
-            # Tool description
-            desc_label = tk.Label(
-                tool_frame,
-                text=tool['description'],
-                bg=theme['bg_panel'],
-                fg=theme['fg_desc'],
-                font=('Arial', 10),
-                wraplength=300,
-                justify=tk.CENTER
-            )
-            desc_label.pack(pady=(0, 10))
-            
-            # Update grid position
-            col += 1
-            if col >= max_cols:
-                col = 0
-                row += 1
-        
-        # Configure grid weights
-        scrollable_frame.grid_columnconfigure(0, weight=1)
-        scrollable_frame.grid_columnconfigure(1, weight=1)
-        
-        # Pack canvas and scrollbar
-        canvas.pack(side="left", fill="both", expand=True)
-        scrollbar.pack(side="right", fill="y")
-        
-        # Add status frame at bottom
-        status_frame = tk.Frame(main_frame, bg=theme['bg_main'])
-        status_frame.pack(fill=tk.X, pady=(20, 0))
-        
-        # Status label
-        self.ai_status_label = tk.Label(
-            status_frame,
-            text="Ready to use AI tools",
-            bg=theme['bg_main'],
-            fg=theme['fg_desc'],
-            font=('Arial', 11)
-        )
-        self.ai_status_label.pack(side=tk.LEFT)
-        
-        # Close button
-        close_btn = tk.Button(
-            status_frame,
-            text="Close",
-            command=ai_window.destroy,
-            bg=theme['btn_bg'],
-            fg=theme['btn_fg'],
-            font=('Arial', 11, 'bold'),
-            relief=tk.RAISED,
-            bd=2
-        )
-        close_btn.pack(side=tk.RIGHT)
-        
-        # Bind mouse wheel to scroll
-        def _on_mousewheel(event):
-            canvas.yview_scroll(int(-1*(event.delta/120)), "units")
-        
-        canvas.bind_all("<MouseWheel>", _on_mousewheel)
-        
-        # Unbind when window closes
-        def on_closing():
-            canvas.unbind_all("<MouseWheel>")
-            ai_window.destroy()
-        
-        ai_window.protocol("WM_DELETE_WINDOW", on_closing)
-
-    def explain_code_with_ai(self):
-        """Explain the assembly code using AI"""
-        self._execute_ai_feature('explain', {'code': self._get_code_from_editor()})
-
-    def optimize_code_with_ai(self):
-        """Optimize the assembly code using AI"""
-        self._execute_ai_feature('optimize', {'code': self._get_code_from_editor()})
-
-    def debug_with_ai(self):
-        """Debug the assembly code using AI"""
-        error_msg = self._get_error_input()
-        self._execute_ai_feature('debug', {
-            'code': self._get_code_from_editor(),
-            'error_message': error_msg
-        })
-
-    def generate_quiz_with_ai(self):
-        """Generate quiz from the assembly code using AI"""
-        difficulty = self._get_difficulty_input()
-        self._execute_ai_feature('quiz', {
-            'code': self._get_code_from_editor(),
-            'difficulty': difficulty
-        })
-
-    def document_with_ai(self):
-        """Generate documentation for the assembly code using AI"""
-        self._execute_ai_feature('document', {'code': self._get_code_from_editor()})
-
-    def complete_code_with_ai(self):
-        """Get code completion suggestions using AI"""
-        context = self._get_context_input()
-        self._execute_ai_feature('complete', {
-            'code': self._get_code_from_editor(),
-            'context': context
-        })
-
-    def translate_with_ai(self):
-        """Translate code to other architecture using AI"""
-        target_arch = self._get_target_architecture_input()
-        self._execute_ai_feature('translate', {
-            'code': self._get_code_from_editor(),
-            'target_architecture': target_arch
-        })
-
-    def analyze_performance_with_ai(self):
-        """Analyze performance of the assembly code using AI"""
-        self._execute_ai_feature('analyze', {'code': self._get_code_from_editor()})
-
-    def generate_learning_path_with_ai(self):
-        """Generate learning path using AI"""
-        user_level, topics = self._get_learning_path_input()
-        self._execute_ai_feature('learn', {
-            'user_level': user_level,
-            'topics': topics
-        })
-
-    def review_code_with_ai(self):
-        """Review the assembly code using AI"""
-        self._execute_ai_feature('review', {'code': self._get_code_from_editor()})
-
-    def visualize_algorithm_with_ai(self):
-        """Visualize algorithm using AI"""
-        self._execute_ai_feature('visualize', {'code': self._get_code_from_editor()})
-
     def _get_code_from_editor(self) -> str:
         """Get code from the editor"""
         code = self.code_text.get('1.0', tk.END).strip()
@@ -420,168 +136,6 @@ class SimulatorGUI:
         topics_input = tk.simpledialog.askstring("Learning Path", "Enter topics (comma-separated):", initialvalue="data transfer, arithmetic, branching") or "data transfer"
         topics = [topic.strip() for topic in topics_input.split(",")]
         return user_level, topics
-
-    def _execute_ai_feature(self, feature: str, params: Dict[str, Any]):
-        """Execute AI feature with parameters"""
-        try:
-            if not params.get('code', '').strip() and feature not in ['learn']:
-                return
-            
-            # Update status if AI tools panel is open
-            if hasattr(self, 'ai_status_label'):
-                self.ai_status_label.config(text=f"Executing {feature} with AI...")
-            
-            self.status_bar.config(text=f"Executing {feature} with AI...")
-            
-            def api_call():
-                try:
-                    result = self.ai_features.execute_feature(feature, **params)
-                    
-                    if result['success']:
-                        # Show the result in a new window
-                        self.root.after(0, lambda: self._show_ai_result(feature, result))
-                        self.root.after(0, lambda: self.status_bar.config(text=f"{feature.title()} completed"))
-                        if hasattr(self, 'ai_status_label'):
-                            self.root.after(0, lambda: self.ai_status_label.config(text=f"{feature.title()} completed"))
-                    else:
-                        # Handle different error types
-                        error_message = result.get('message', 'Unknown error')
-                        if result.get('error') == 'API_KEY_MISSING':
-                            error_message = (
-                                "GROQ_API_KEY not found in environment variables.\n"
-                                "Please set GROQ_API_KEY in your .env file or environment variables."
-                            )
-                        
-                        self.root.after(0, lambda: messagebox.showerror(f"AI {feature.title()} Error", error_message))
-                        self.root.after(0, lambda: self.status_bar.config(text=f"{feature.title()} failed"))
-                        if hasattr(self, 'ai_status_label'):
-                            self.root.after(0, lambda: self.ai_status_label.config(text=f"{feature.title()} failed"))
-                        
-                except Exception as e:
-                    self.root.after(0, lambda: messagebox.showerror("Error", f"Unexpected error: {str(e)}"))
-                    self.root.after(0, lambda: self.status_bar.config(text=f"{feature.title()} failed"))
-                    if hasattr(self, 'ai_status_label'):
-                        self.root.after(0, lambda: self.ai_status_label.config(text=f"{feature.title()} failed"))
-            
-            threading.Thread(target=api_call, daemon=True).start()
-            
-        except Exception as e:
-            logger.error(f"Error in {feature}: {str(e)}")
-            messagebox.showerror("Error", f"Failed to execute {feature}: {str(e)}")
-            self.status_bar.config(text=f"{feature.title()} failed")
-            if hasattr(self, 'ai_status_label'):
-                self.ai_status_label.config(text=f"{feature.title()} failed")
-
-    def _show_ai_result(self, feature: str, result: Dict[str, Any]):
-        """Show AI result in a new window"""
-        # Determine the content to show based on feature
-        content_key_map = {
-            'explain': 'explanation',
-            'optimize': 'optimizations',
-            'debug': 'debug_analysis',
-            'document': 'documentation',
-            'quiz': 'quiz',
-            'complete': 'suggestions',
-            'translate': 'translation',
-            'analyze': 'performance_analysis',
-            'learn': 'learning_path',
-            'review': 'review',
-            'visualize': 'visualization'
-        }
-        
-        content_key = content_key_map.get(feature, 'data')
-        content = result.get(content_key, result.get('data', 'No content available'))
-        
-        # Create window
-        window = tk.Toplevel(self.root)
-        window.title(f"AI {feature.title()} Result")
-        window.geometry("900x700")
-        
-        # Apply theme colors
-        theme = self.themes[self.current_theme]
-        window.configure(bg=theme['bg_main'])
-        
-        # Create main frame
-        main_frame = tk.Frame(window, bg=theme['bg_main'])
-        main_frame.pack(fill=tk.BOTH, expand=True, padx=10, pady=10)
-        
-        # Title
-        title_label = tk.Label(
-            main_frame,
-            text=f"🤖 AI {feature.title()} Result",
-            bg=theme['bg_main'],
-            fg=theme['fg_title'],
-            font=('Arial', 16, 'bold')
-        )
-        title_label.pack(pady=(0, 10))
-        
-        # Create text widget for content
-        content_text = scrolledtext.ScrolledText(
-            main_frame,
-            wrap=tk.WORD,
-            bg=theme['bg_code'],
-            fg=theme['fg_main'],
-            font=('Consolas', 11),
-            padx=15,
-            pady=15,
-            spacing1=2,
-            spacing2=1,
-            spacing3=2
-        )
-        content_text.pack(fill=tk.BOTH, expand=True, padx=5, pady=5)
-        
-        # Format the content for better display
-        formatted_content = self._format_content_for_display(content)
-        
-        # Insert the content
-        content_text.insert('1.0', formatted_content)
-        content_text.config(state=tk.DISABLED)
-        
-        # Button frame
-        button_frame = tk.Frame(main_frame, bg=theme['bg_main'])
-        button_frame.pack(pady=10)
-        
-        # Add close button
-        close_btn = tk.Button(
-            button_frame,
-            text="Close",
-            command=window.destroy,
-            bg=theme['btn_bg'],
-            fg=theme['btn_fg'],
-            font=('Arial', 11, 'bold'),
-            relief=tk.RAISED,
-            bd=2
-        )
-        close_btn.pack(side=tk.LEFT, padx=5)
-        
-        # Add copy button
-        copy_btn = tk.Button(
-            button_frame,
-            text="Copy to Clipboard",
-            command=lambda: self._copy_to_clipboard(formatted_content),
-            bg=theme['btn2_bg'],
-            fg=theme['btn2_fg'],
-            font=('Arial', 11, 'bold'),
-            relief=tk.RAISED,
-            bd=2
-        )
-        copy_btn.pack(side=tk.LEFT, padx=5)
-
-    def _format_content_for_display(self, content: str) -> str:
-        """Format the content for better display in the text widget"""
-        # Convert markdown-style formatting to plain text with better structure
-        formatted = content
-        
-        # Replace markdown bold with plain text emphasis
-        formatted = formatted.replace('**', '')
-        
-        # Add spacing around section headers
-        formatted = formatted.replace('\n**', '\n\n**')
-        
-        # Ensure proper spacing
-        formatted = formatted.replace('\n\n\n', '\n\n')
-        
-        return formatted
 
     def _copy_to_clipboard(self, text: str):
         """Copy text to clipboard"""
@@ -681,10 +235,7 @@ class SimulatorGUI:
         # Add Load and Save buttons
         tk.Button(control_frame, text="Load .asm", command=self.load_asm_file, bg=theme['btn2_bg'], fg=theme['btn2_fg'], font=('Arial', 12, 'bold')).pack(side=tk.LEFT, padx=2)
         tk.Button(control_frame, text="Save .asm", command=self.save_asm_file, bg=theme['btn2_bg'], fg=theme['btn2_fg'], font=('Arial', 12, 'bold')).pack(side=tk.LEFT, padx=2)
-        
-        # Add AI Tools button (replaces the old Explain button)
-        tk.Button(control_frame, text="🤖 AI Tools", command=self.show_ai_tools_panel, bg=theme['btn_explain_bg'], fg=theme['btn_explain_fg'], font=('Arial', 12, 'bold')).pack(side=tk.LEFT, padx=2)
-        
+
         # Right panel - CPU state and memory
         right_panel = tk.Frame(self.main_frame, bg=theme['bg_panel'])
         right_panel.pack(side=tk.RIGHT, fill=tk.BOTH, expand=True, padx=(5, 0))
@@ -740,6 +291,7 @@ class SimulatorGUI:
             tk.Label(frame, text=f"{flag}:", bg=theme['bg_panel'], fg=theme['fg_label'], font=('Consolas', 11, 'bold')).pack(side=tk.LEFT)
             self.flag_labels[flag] = tk.Label(frame, text="0", bg='#181c2f', fg=theme['fg_flag'], font=('Consolas', 12, 'bold'), width=2)
             self.flag_labels[flag].pack(side=tk.LEFT, padx=2)
+            tk.Label(frame, text=desc, bg=theme['bg_panel'], fg=theme['fg_desc'], font=('Arial', 11)).pack(side=tk.LEFT, padx=10)
         
         # Memory viewer
         mem_frame = tk.LabelFrame(right_panel, text="Memory View", bg=theme['bg_panel'], fg=theme['fg_title'], font=('Arial', 14, 'bold'))
@@ -1017,6 +569,40 @@ class SimulatorGUI:
         self.current_theme = 'light' if self.current_theme == 'dark' else 'dark'
         self.apply_theme()
 
+    def _apply_theme_to_widget(self, widget, theme):
+        """Recursively apply theme colors to a widget and its children."""
+        if isinstance(widget, tk.LabelFrame):
+            widget.configure(bg=theme['bg_panel'], fg=theme['fg_title'])
+        elif isinstance(widget, tk.Frame):
+            widget.configure(bg=theme['bg_panel'])
+        elif isinstance(widget, tk.Label):
+            if widget in self.reg_labels.values():
+                widget.configure(bg=theme['bg_code'], fg=theme['fg_reg'])
+            elif widget in self.flag_labels.values():
+                widget.configure(bg=theme['bg_code'], fg=theme['fg_flag'])
+            else:
+                widget.configure(bg=theme['bg_panel'], fg=theme['fg_label'])
+        elif isinstance(widget, tk.Entry):
+            widget.configure(bg=theme['entry_bg'], fg=theme['entry_fg'], insertbackground=theme['insert_bg'])
+        elif isinstance(widget, tk.Button):
+            text = widget.cget('text')
+            if text == 'Stop' or text == 'Reset Memory':
+                widget.configure(bg=theme['btn_stop_bg'], fg=theme['btn_stop_fg'])
+            elif text in ['Write', 'Load .asm', 'Save .asm', 'View']:
+                widget.configure(bg=theme['btn2_bg'], fg=theme['btn2_fg'])
+            elif text == 'Read':
+                widget.configure(bg=theme['btn3_bg'], fg=theme['btn3_fg'])
+            else:
+                widget.configure(bg=theme['btn_bg'], fg=theme['btn_fg'])
+        elif isinstance(widget, scrolledtext.ScrolledText):
+            if widget is self.code_text:
+                widget.configure(bg=theme['bg_code'], fg=theme['fg_main'], insertbackground=theme['insert_bg'])
+            elif widget is self.memory_text:
+                widget.configure(bg=theme['mem_bg'], fg=theme['mem_fg'])
+
+        for child in widget.winfo_children():
+            self._apply_theme_to_widget(child, theme)
+
     def apply_theme(self):
         theme = self.themes[self.current_theme]
         self.root.configure(bg=theme['bg_main'])
@@ -1029,110 +615,16 @@ class SimulatorGUI:
         )
         self.left_panel.configure(bg=theme['bg_panel'])
 
-        # Update code editor section
-        for widget in self.left_panel.winfo_children():
-            if isinstance(widget, tk.LabelFrame):
-                widget.configure(bg=theme['bg_panel'], fg=theme['fg_title'])
-                for sub in widget.winfo_children():
-                    if isinstance(sub, tk.Frame):
-                        sub.configure(bg=theme['bg_panel'])
-                        for subsub in sub.winfo_children():
-                            if isinstance(subsub, tk.Label):
-                                subsub.configure(bg=theme['bg_panel'], fg=theme['fg_label'])
-                            elif isinstance(subsub, tk.Entry):
-                                subsub.configure(bg=theme['entry_bg'], fg=theme['entry_fg'], insertbackground=theme['insert_bg'])
-                            elif isinstance(subsub, tk.Button):
-                                text = subsub.cget('text')
-                                if text == 'Write':
-                                    subsub.configure(bg=theme['btn2_bg'], fg=theme['btn2_fg'])
-                                elif text == 'Read':
-                                    subsub.configure(bg=theme['btn3_bg'], fg=theme['btn3_fg'])
-                                elif text == '🤖 AI Tools':
-                                    subsub.configure(bg=theme['btn_explain_bg'], fg=theme['btn_explain_fg'])
-                                else:
-                                    subsub.configure(bg=theme['btn_bg'], fg=theme['btn_fg'])
-                    elif isinstance(sub, tk.Label):
-                        sub.configure(bg=theme['bg_panel'], fg=theme['fg_title'])
-                    elif isinstance(sub, scrolledtext.ScrolledText):
-                        sub.configure(bg=theme['bg_code'], fg=theme['fg_main'], insertbackground=theme['insert_bg'])
+        for widget in self.main_frame.winfo_children():
+            self._apply_theme_to_widget(widget, theme)
 
-        # Update control buttons
-        for widget in self.left_panel.winfo_children():
-            if isinstance(widget, tk.Frame):
-                widget.configure(bg=theme['bg_panel'])
-                for btn in widget.winfo_children():
-                    if isinstance(btn, tk.Button):
-                        text = btn.cget('text')
-                        if text == 'Stop' or text == 'Reset Memory':
-                            btn.configure(bg=theme['btn_stop_bg'], fg=theme['btn_stop_fg'])
-                        elif text in ['Write', 'Load .asm', 'Save .asm', 'View']:
-                            btn.configure(bg=theme['btn2_bg'], fg=theme['btn2_fg'])
-                        elif text == 'Read':
-                            btn.configure(bg=theme['btn3_bg'], fg=theme['btn3_fg'])
-                        elif text == '🤖 AI Tools':
-                            btn.configure(bg=theme['btn_explain_bg'], fg=theme['btn_explain_fg'])
-                        else:
-                            btn.configure(bg=theme['btn_bg'], fg=theme['btn_fg'])
-                    elif isinstance(btn, tk.Label):
-                        btn.configure(bg=theme['bg_panel'], fg=theme['fg_label'])
-                    elif isinstance(btn, tk.Entry):
-                        btn.configure(bg=theme['entry_bg'], fg=theme['entry_fg'], insertbackground=theme['insert_bg'])
-
-        # Update right panel sections
-        for right_panel in self.main_frame.winfo_children():
-            if isinstance(right_panel, tk.Frame) and right_panel is not self.left_panel and right_panel is not self.top_bar:
-                right_panel.configure(bg=theme['bg_panel'])
-                for section in right_panel.winfo_children():
-                    if isinstance(section, tk.LabelFrame):
-                        section.configure(bg=theme['bg_panel'], fg=theme['fg_title'])
-                        for row in section.winfo_children():
-                            if isinstance(row, tk.Frame):
-                                row.configure(bg=theme['bg_panel'])
-                                for item in row.winfo_children():
-                                    if isinstance(item, tk.Label):
-                                        # Register/flag/desc labels
-                                        if item in self.reg_labels.values():
-                                            item.configure(bg=theme['bg_code'], fg=theme['fg_reg'])
-                                        elif item in self.flag_labels.values():
-                                            item.configure(bg=theme['bg_code'], fg=theme['fg_flag'])
-                                        else:
-                                            item.configure(bg=theme['bg_panel'], fg=theme['fg_label'])
-                                    elif isinstance(item, tk.Entry):
-                                        item.configure(bg=theme['entry_bg'], fg=theme['entry_fg'], insertbackground=theme['insert_bg'])
-                            elif isinstance(row, tk.Label):
-                                row.configure(bg=theme['bg_panel'], fg=theme['fg_label'])
-                            elif isinstance(row, scrolledtext.ScrolledText):
-                                row.configure(bg=theme['mem_bg'], fg=theme['mem_fg'])
-                    elif isinstance(section, scrolledtext.ScrolledText):
-                        section.configure(bg=theme['mem_bg'], fg=theme['mem_fg'])
-                    elif isinstance(section, tk.Frame):
-                        section.configure(bg=theme['bg_panel'])
-                        for item in section.winfo_children():
-                            if isinstance(item, tk.Label):
-                                item.configure(bg=theme['bg_panel'], fg=theme['fg_label'])
-                            elif isinstance(item, tk.Entry):
-                                item.configure(bg=theme['entry_bg'], fg=theme['entry_fg'], insertbackground=theme['insert_bg'])
-                            elif isinstance(item, tk.Button):
-                                text = item.cget('text')
-                                if text == 'Reset Memory':
-                                    item.configure(bg=theme['btn_stop_bg'], fg=theme['btn_stop_fg'])
-                                elif text == 'View':
-                                    item.configure(bg=theme['btn2_bg'], fg=theme['btn2_fg'])
-                                else:
-                                    item.configure(bg=theme['btn_bg'], fg=theme['btn_fg'])
-        # Update all scrolledtext widgets (code and memory)
-        self.code_text.configure(bg=theme['bg_code'], fg=theme['fg_main'], insertbackground=theme['insert_bg'])
-        self.memory_text.configure(bg=theme['mem_bg'], fg=theme['mem_fg'])
-        # Update register and flag value labels directly
         for reg in self.reg_labels:
-            if reg in ['PC', 'SP']:
-                self.reg_labels[reg].configure(bg=theme['bg_code'], fg=theme['fg_reg'])
-            elif reg in ['A', 'B', 'C', 'D', 'E', 'H', 'L']:
-                self.reg_labels[reg].configure(bg=theme['bg_code'], fg=theme['fg_reg'])
+            self.reg_labels[reg].configure(bg=theme['bg_code'], fg=theme['fg_reg'])
         for flag in self.flag_labels:
             self.flag_labels[flag].configure(bg=theme['bg_code'], fg=theme['fg_flag'])
-        # Update status bar
+
         self.status_bar.configure(bg=theme['status_bg'], fg=theme['status_fg'])
+        self.root.update_idletasks()
         self.update_display()
     
     def run(self):

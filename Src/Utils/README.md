@@ -28,7 +28,7 @@ This directory contains utility components that support the Intel 8085 Microproc
 
 ### Usage
 ```python
-from Src.Utils.Logger import logger
+from src.utils.Logger import logger
 
 # Log levels
 logger.info("Information message")

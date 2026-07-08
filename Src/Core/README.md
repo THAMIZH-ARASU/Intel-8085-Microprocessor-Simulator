@@ -123,7 +123,7 @@ This directory contains the core components of the Intel 8085 Microprocessor Sim
 - Program loading and execution
 - Memory state persistence
 
-## ALU Implementation (`ALU.py`)
+## ALU Implementation (`alu.py`)
 
 ### Arithmetic Operations
 - 8-bit addition with carry

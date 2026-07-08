@@ -1,7 +1,7 @@
-from typing import Dict, List
-from Src.Core.Memory import Memory
-from Src.Core.ALU import ALU
-from Src.Utils.Logger import logger
+from typing import Dict
+from src.core.memory import Memory
+from src.core.alu import ALU
+from src.utils.logger import logger
 
 class CPU:
     """Intel 8085 CPU Core"""

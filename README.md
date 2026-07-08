@@ -149,12 +149,12 @@ If you have an error, the AI will:
 
 The Interface Output:
 <p align="center">
-  <img src="Outputs/Interface.png" alt="Linear Regression Image">
+  <img src="images/interface.png" alt="Linear Regression Image">
 </p>
 
 The Terminal Log Output:
 <p align="center">
-  <img src="Outputs/TerminalLogs.png" alt="Linear Regression Image">
+  <img src="images/terminal_logs.png" alt="Linear Regression Image">
 </p>
 
 The simulator provides a visual interface with several key components:
@@ -179,21 +179,21 @@ To view the output:
 
 ```
 Intel-8085-Microprocessor-Simulator
-├── Src/
+├── src/
 │   ├── __init__.py
-│   ├── Core/
+│   ├── core/
 │   │   ├── __init__.py
 │   │   ├── Memory.py
-│   │   ├── ALU.py
+│   │   ├── alu.py
 │   │   ├── CPU.py
 │   │   └── Assembler.py
 │   ├── Interface/
 │   │   ├── __init__.py
 │   │   └── SimulatorGUI.py
-│   └── Utils/
+│   └── utils/
 │       ├── __init__.py
 │       ├── Logger.py
-│       └── AIFeatures.py          # NEW: Comprehensive AI features system
+│       └── ai_features.py          # NEW: Comprehensive AI features system
 ├── AssemblyPrograms/
 │   ├── addition_example.asm
 │   ├── subtraction_example.asm
@@ -362,7 +362,7 @@ The simulator displays the following CPU status flags:
 ### Core Components
 
 #### CPU (Central Processing Unit)
-The CPU implementation (`Src/Core/CPU.py`) is the heart of the simulator, implementing the Intel 8085 microprocessor architecture:
+The CPU implementation (`src/core/CPU.py`) is the heart of the simulator, implementing the Intel 8085 microprocessor architecture:
 
 - **Register Implementation**:
   - 8-bit registers (A, B, C, D, E, H, L)
@@ -385,7 +385,7 @@ The CPU implementation (`Src/Core/CPU.py`) is the heart of the simulator, implem
   - Interrupt handling system
 
 #### Memory Management Unit
-The Memory implementation (`Src/Core/Memory.py`) provides a 64KB addressable space:
+The Memory implementation (`src/core/Memory.py`) provides a 64KB addressable space:
 
 - **Features**:
   - 64KB (0x0000-0xFFFF) addressable memory
@@ -401,7 +401,7 @@ The Memory implementation (`Src/Core/Memory.py`) provides a 64KB addressable spa
   - Memory write notification system
 
 #### ALU (Arithmetic Logic Unit)
-The ALU implementation (`Src/Core/ALU.py`) handles all arithmetic and logical operations:
+The ALU implementation (`src/core/alu.py`) handles all arithmetic and logical operations:
 
 - **Operations**:
   - 8-bit addition with carry
@@ -419,7 +419,7 @@ The ALU implementation (`Src/Core/ALU.py`) handles all arithmetic and logical op
 ### Interface Components
 
 #### GUI Implementation
-The GUI (`Src/Interface/SimulatorGUI.py`) provides a modern, user-friendly interface:
+The GUI (`src/Interface/SimulatorGUI.py`) provides a modern, user-friendly interface:
 
 - **Features**:
   - Code editor with syntax highlighting
@@ -441,7 +441,7 @@ The GUI (`Src/Interface/SimulatorGUI.py`) provides a modern, user-friendly inter
 ### Utility Components
 
 #### Logger
-The Logger (`Src/Utils/Logger.py`) provides comprehensive logging:
+The Logger (`src/utils/Logger.py`) provides comprehensive logging:
 
 - **Features**:
   - File and console logging
@@ -450,7 +450,7 @@ The Logger (`Src/Utils/Logger.py`) provides comprehensive logging:
   - Persistent log storage
 
 #### AI Features System
-The AI Features (`Src/Utils/AIFeatures.py`) provides comprehensive AI capabilities:
+The AI Features (`src/utils/ai_features.py`) provides comprehensive AI capabilities:
 
 - **Features**:
   - Modular design with 11 different AI features

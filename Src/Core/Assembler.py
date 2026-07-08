@@ -1,5 +1,5 @@
-from typing import Dict, List
-from Src.Utils.Logger import logger
+from typing import List
+from src.utils.logger import logger
 
 class Assembler:
     """Simple 8085 Assembler for converting assembly to machine code"""

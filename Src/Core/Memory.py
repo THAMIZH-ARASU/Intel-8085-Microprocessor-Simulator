@@ -1,11 +1,13 @@
 from typing import List, Callable
-from Src.Utils.Logger import logger
+from src.utils.logger import logger
 
 class Memory:
     """8085 Memory Management Unit - 64KB addressable space"""
     
     def __init__(self):
-        self.memory = [0x00] * 0x10000  # 64KB memory
+
+        # 64KB memory
+        self.memory = [0x00] * 0x10000  # 64KB memory initialized with zero values
         self.breakpoints = set()
         self.on_memory_write: Callable[[int, int], None] = None  # Callback for memory writes
         logger.info("Memory initialized with 64KB space")
