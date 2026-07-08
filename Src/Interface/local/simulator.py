@@ -1,5 +1,5 @@
 import tkinter as tk
-from tkinter import scrolledtext, messagebox, filedialog, ttk, simpledialog
+from tkinter import scrolledtext, messagebox, filedialog
 import threading
 import time
 import os
